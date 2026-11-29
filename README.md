@@ -15,7 +15,7 @@ It is, however, clear what you should have software-wise:
   - Nico will primarily test it on a Linux Mint/Windows 11 system
 - Developer tools
   - IntelliJ IDEA with the Swing UI Designer plugin
-- [Xerial's SQLite library](https://github.com/xerial/sqlite-jdbc)
+- [Xerial's SQLite library (sqlite-jdbc-3.54.1.0)](https://github.com/xerial/sqlite-jdbc)
 
 ## Copyright notices
 
