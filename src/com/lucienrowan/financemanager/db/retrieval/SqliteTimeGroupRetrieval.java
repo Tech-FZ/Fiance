@@ -141,4 +141,26 @@ public class SqliteTimeGroupRetrieval {
 
         return false;
     }
+
+    public static TimeGroup retrieveTimeGroup(int timeGroupId) throws SQLException {
+        Connection connection = SqliteManager.getConnection(PlatformDetector.getFilePath());
+
+        String query = "SELECT * FROM TimeGroup " +
+                "WHERE id = " + timeGroupId + " LIMIT 1;";
+
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(query);
+
+        if (resultSet.next()) {
+            int id = resultSet.getInt("id");
+            int year = resultSet.getInt("year");
+            Months month = Months.values()[resultSet.getInt("month")];
+            int iteration = resultSet.getInt("iteration");
+            return new TimeGroup(id, year, month, iteration);
+        }
+
+        else {
+            return null;
+        }
+    }
 }

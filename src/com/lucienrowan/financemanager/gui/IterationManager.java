@@ -108,6 +108,28 @@ public class IterationManager extends JFrame implements ISubscriber<DoubleEvent>
                 }
             }
         });
+
+        manageBudgetButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    BudgetPercentages budget = budgetPercentagesList.get(budgetTable.getSelectedRow());
+
+                    if (budget == null) {
+                        JOptionPane.showMessageDialog(IterationManager.this,
+                                "There is no selected budget to manage.", "Error", JOptionPane.ERROR_MESSAGE);
+                    }
+
+                    else {
+                        ManageBudgetFrame manageBudgetFrame = new ManageBudgetFrame(budget);
+                    }
+                } catch (IndexOutOfBoundsException ex) {
+                    JOptionPane.showMessageDialog(IterationManager.this,
+                            "There is no selected budget to manage.", "Selection Error",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
     }
 
     private void setTimeGroup(TimeGroup timeGroup) {

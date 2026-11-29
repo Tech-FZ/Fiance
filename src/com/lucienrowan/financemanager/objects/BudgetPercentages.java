@@ -1,6 +1,9 @@
 package com.lucienrowan.financemanager.objects;
 
 import com.lucienrowan.financemanager.db.retrieval.SqliteFinanceTypeRetrieval;
+import com.lucienrowan.financemanager.db.retrieval.SqliteTimeGroupRetrieval;
+
+import java.sql.SQLException;
 
 public class BudgetPercentages {
     private int id;
@@ -56,6 +59,10 @@ public class BudgetPercentages {
 
     public void setTimeGroupId(int timeGroupId) {
         this.timeGroupId = timeGroupId;
+    }
+
+    public TimeGroup getTimeGroup() throws SQLException {
+        return SqliteTimeGroupRetrieval.retrieveTimeGroup(timeGroupId);
     }
 
     public int getId() {
