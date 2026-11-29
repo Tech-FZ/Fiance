@@ -3,6 +3,7 @@
 ## Version 0.1.0.9
 
 - Upgraded Xerial's SQLite library from `sqlite-jdbc-3.53.4.0` to `sqlite-jdbc-3.54.1.0`.
+- The iteration manager now automatically updates itself upon closing the "Create Budget" window.
 
 ## Version 0.1.0.8
 

@@ -55,6 +55,18 @@ public class IterationManager extends JFrame implements ISubscriber<DoubleEvent>
             @Override
             public void actionPerformed(ActionEvent e) {
                 CreateBudgetFrame createBudgetFrame = new CreateBudgetFrame(timeGroup);
+
+                createBudgetFrame.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        try {
+                            retrieveData();
+                        } catch (SQLException ex) {
+                            JOptionPane.showMessageDialog(IterationManager.this, ex.getMessage(),
+                                    "SQL Error", JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                });
             }
         });
     }
