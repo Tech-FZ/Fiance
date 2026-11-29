@@ -1,6 +1,7 @@
 package com.lucienrowan.financemanager.db;
 
 import com.lucienrowan.financemanager.core.PlatformDetector;
+import com.lucienrowan.financemanager.objects.BudgetPercentages;
 import com.lucienrowan.financemanager.objects.FinanceType;
 import com.lucienrowan.financemanager.objects.Income;
 
@@ -34,6 +35,13 @@ public class SqliteDelete {
     public static void deleteIncome(Income income) throws SQLException {
         Connection connection = SqliteManager.getConnection(PlatformDetector.getFilePath());
         String query = "DELETE FROM Income WHERE \"id\" = " + income.getId() + ";";
+        Statement statement = connection.createStatement();
+        statement.execute(query);
+    }
+
+    public static void deleteBudgetPercentage(BudgetPercentages budget) throws SQLException {
+        Connection connection = SqliteManager.getConnection(PlatformDetector.getFilePath());
+        String query = "DELETE FROM BudgetPercentages WHERE \"id\" = " + budget.getId() + ";";
         Statement statement = connection.createStatement();
         statement.execute(query);
     }

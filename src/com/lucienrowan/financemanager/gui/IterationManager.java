@@ -3,6 +3,7 @@ package com.lucienrowan.financemanager.gui;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
+import com.lucienrowan.financemanager.db.SqliteDelete;
 import com.lucienrowan.financemanager.db.retrieval.SqliteBudgetPercentageRetrieval;
 import com.lucienrowan.financemanager.db.retrieval.SqliteIncomeRetrieval;
 import com.lucienrowan.financemanager.db.retrieval.SqliteTimeGroupRetrieval;
@@ -69,6 +70,44 @@ public class IterationManager extends JFrame implements ISubscriber<DoubleEvent>
                 });
             }
         });
+
+        deleteBudgetButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    BudgetPercentages budget = budgetPercentagesList.get(budgetTable.getSelectedRow());
+
+                    if (budget == null) {
+                        JOptionPane.showMessageDialog(IterationManager.this,
+                                "There is no selected budget to delete.", "Error", JOptionPane.ERROR_MESSAGE);
+                    }
+
+                    else if (budget.getFinanceType().getId() == 0) {
+                        JOptionPane.showMessageDialog(IterationManager.this,
+                                "The remaining budget cannot be deleted.", "Notice",
+                                JOptionPane.INFORMATION_MESSAGE);
+                    }
+
+                    else {
+                        int deleteConfirmation = JOptionPane.showConfirmDialog(IterationManager.this,
+                                "Are you sure you want to delete the selected budget?", "Question",
+                                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+                        if (deleteConfirmation == JOptionPane.YES_OPTION) {
+                            SqliteDelete.deleteBudgetPercentage(budget);
+                            retrieveData();
+                        }
+                    }
+                } catch (IndexOutOfBoundsException ex) {
+                    JOptionPane.showMessageDialog(IterationManager.this,
+                            "There is no selected budget to delete.", "Selection Error",
+                            JOptionPane.ERROR_MESSAGE);
+                } catch (SQLException ex) {
+                    JOptionPane.showMessageDialog(IterationManager.this, ex.getMessage(),
+                            "SQL Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
     }
 
     private void setTimeGroup(TimeGroup timeGroup) {
@@ -128,6 +167,9 @@ public class IterationManager extends JFrame implements ISubscriber<DoubleEvent>
         }
 
         DefaultTableModel tableModel = new DefaultTableModel(rows, columns);
+
+        budgetPercentagesList.add(new BudgetPercentages(timeGroup.getId(), 0,
+                1 - totalPercentage));
 
         budgetTable.setDefaultEditor(Object.class, null);
         budgetTable.setModel(tableModel);

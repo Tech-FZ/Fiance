@@ -34,6 +34,10 @@ public class BudgetPercentages {
     }
 
     public FinanceType getFinanceType() {
+        if (financeTypeId == 0) {
+            return new FinanceType(0, "Remaining");
+        }
+
         return SqliteFinanceTypeRetrieval.retrieveFinanceType(financeTypeId);
     }
 
