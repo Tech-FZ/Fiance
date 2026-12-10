@@ -121,7 +121,7 @@ public class IterationManager extends JFrame implements ISubscriber<DoubleEvent>
                     }
 
                     else {
-                        ManageBudgetFrame manageBudgetFrame = new ManageBudgetFrame(budget);
+                        ManageBudgetFrame manageBudgetFrame = new ManageBudgetFrame(budget, totalIncome);
                     }
                 } catch (IndexOutOfBoundsException ex) {
                     JOptionPane.showMessageDialog(IterationManager.this,
