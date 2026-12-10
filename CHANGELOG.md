@@ -1,5 +1,9 @@
 # Fiancé changelog
 
+## Version 0.1.0.10
+
+- Upgraded Xerial's SQLite library from `sqlite-jdbc-3.54.1.0` to `sqlite-jdbc-3.55.0.0`.
+
 ## Version 0.1.0.9
 
 - Upgraded Xerial's SQLite library from `sqlite-jdbc-3.53.4.0` to `sqlite-jdbc-3.54.1.0`.
