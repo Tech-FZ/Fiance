@@ -189,10 +189,6 @@ public class IterationManager extends JFrame implements ISubscriber<DoubleEvent>
         }
 
         DefaultTableModel tableModel = new DefaultTableModel(rows, columns);
-
-        budgetPercentagesList.add(new BudgetPercentages(timeGroup.getId(), 0,
-                1 - totalPercentage));
-
         budgetTable.setDefaultEditor(Object.class, null);
         budgetTable.setModel(tableModel);
     }
