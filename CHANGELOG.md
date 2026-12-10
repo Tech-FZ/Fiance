@@ -3,6 +3,7 @@
 ## Version 0.1.0.10
 
 - Fix a bug where one more remaining budget was mistakenly added to the list of budgets, causing the program to not show affected budget lists at all.
+  - One commit also fixed an issue where remaining budgets couldn't be selected.
 - Upgraded Xerial's SQLite library from `sqlite-jdbc-3.54.1.0` to `sqlite-jdbc-3.55.0.0`.
 
 ## Version 0.1.0.9

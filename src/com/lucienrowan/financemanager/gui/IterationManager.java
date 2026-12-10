@@ -183,6 +183,9 @@ public class IterationManager extends JFrame implements ISubscriber<DoubleEvent>
         }
 
         if (totalPercentage < 1) {
+            budgetPercentagesList.add(new BudgetPercentages(timeGroup.getId(), 0,
+                    1 - totalPercentage));
+
             rows[rows.length - 1][0] = "Remaining";
             rows[rows.length - 1][1] = 1 - totalPercentage;
             rows[rows.length - 1][2] = totalIncome * (1 - totalPercentage);
