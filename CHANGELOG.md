@@ -8,7 +8,8 @@
   - Updated the readme accordingly
 - The manage budget frame is no longer empty.
   - You can no longer edit "Remaining" budgets.
-- A searcher is almost implemented.
+  - The finance type is now a combobox instead of a text field.
+- ~~A searcher is almost implemented.~~
 
 ## Version 0.1.0.9
 
