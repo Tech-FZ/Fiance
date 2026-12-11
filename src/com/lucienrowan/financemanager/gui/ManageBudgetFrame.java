@@ -1,7 +1,9 @@
 package com.lucienrowan.financemanager.gui;
 
+import com.lucienrowan.financemanager.db.retrieval.SqliteFinanceTypeRetrieval;
+import com.lucienrowan.financemanager.gui.listcellrenderers.FinanceTypeListCellRenderer;
 import com.lucienrowan.financemanager.objects.BudgetPercentages;
-import com.lucienrowan.financemanager.objects.Income;
+import com.lucienrowan.financemanager.objects.FinanceType;
 
 import javax.swing.*;
 import java.sql.SQLException;
@@ -9,7 +11,6 @@ import java.util.LinkedList;
 
 public class ManageBudgetFrame extends javax.swing.JFrame {
     private JPanel manageBudgetPanel;
-    private JTextField budgetNameField;
     private JTextField budgetPercentageField;
     private JTable spendingTable;
     private JButton createButton;
@@ -18,7 +19,9 @@ public class ManageBudgetFrame extends javax.swing.JFrame {
     private JButton saveAndCloseButton;
     private JTextField incomeField;
     private JButton saveButton;
+    private JComboBox financeTypeComboBox;
     private BudgetPercentages budgetPercentages;
+    private LinkedList<FinanceType> financeTypeList;
 
     public ManageBudgetFrame(BudgetPercentages budgetPercentages, double totalIncome) {
         try {
@@ -27,15 +30,23 @@ public class ManageBudgetFrame extends javax.swing.JFrame {
             setContentPane(manageBudgetPanel);
             setTitle("Fiancé - Manage Budget");
 
+            // prepare finance type combo box
+            financeTypeComboBox.setRenderer(new FinanceTypeListCellRenderer("getName"));
+            prepareFinanceTypes();
+
             // set text fields
-            budgetNameField.setText(budgetPercentages.getFinanceType().getName());
             budgetPercentageField.setText(String.valueOf(budgetPercentages.getPercentage()));
             incomeField.setText(String.valueOf(totalIncome));
 
             // "Remaining" (Type-0) finance types must never be edited.
             if (budgetPercentages.getFinanceType().getId() == 0) {
-                budgetNameField.setEditable(false);
+                financeTypeComboBox.setEditable(false);
+                financeTypeComboBox.setSelectedIndex(0);
                 budgetPercentageField.setEditable(false);
+            }
+
+            else {
+                //financeTypeComboBox.setSelectedIndex();
             }
 
             setMinimumSize(new java.awt.Dimension(500, 500));
@@ -60,5 +71,33 @@ public class ManageBudgetFrame extends javax.swing.JFrame {
         }
 
         this.budgetPercentages = budgetPercentages;
+    }
+
+    private void prepareFinanceTypes() {
+        financeTypeList = SqliteFinanceTypeRetrieval.retrieveFinanceTypes();
+
+        if (budgetPercentages.getFinanceType().getId() == 0) {
+            financeTypeComboBox.addItem(budgetPercentages.getFinanceType());
+        }
+
+        else if (!financeTypeList.isEmpty()) {
+            for (FinanceType financeType : financeTypeList) {
+                financeTypeComboBox.addItem(financeType);
+            }
+        }
+
+        else  {
+            JOptionPane.showMessageDialog(this,
+                    "There are no finance types. Please create one using the finance type dialogues in " +
+                            "the main menu. This window will be closed...", "Error",  JOptionPane.ERROR_MESSAGE);
+
+            dispose();
+        }
+    }
+
+    private void saveBudgetPercentage() {
+        if (budgetPercentages.getFinanceType().getId() != 0) {
+            budgetPercentages.setPercentage(Double.parseDouble(budgetPercentageField.getText()));
+        }
     }
 }
