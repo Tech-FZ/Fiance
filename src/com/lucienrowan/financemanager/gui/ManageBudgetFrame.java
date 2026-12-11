@@ -32,6 +32,12 @@ public class ManageBudgetFrame extends javax.swing.JFrame {
             budgetPercentageField.setText(String.valueOf(budgetPercentages.getPercentage()));
             incomeField.setText(String.valueOf(totalIncome));
 
+            // "Remaining" (Type-0) finance types must never be edited.
+            if (budgetPercentages.getFinanceType().getId() == 0) {
+                budgetNameField.setEditable(false);
+                budgetPercentageField.setEditable(false);
+            }
+
             setMinimumSize(new java.awt.Dimension(500, 500));
             setVisible(true);
         } catch (Exception e) {

@@ -6,6 +6,7 @@
   - One commit also fixed an issue where remaining budgets couldn't be selected.
 - Upgraded Xerial's SQLite library from `sqlite-jdbc-3.54.1.0` to `sqlite-jdbc-3.55.0.0`.
 - The manage budget frame is no longer empty.
+  - You can no longer edit "Remaining" budgets.
 
 ## Version 0.1.0.9
 
